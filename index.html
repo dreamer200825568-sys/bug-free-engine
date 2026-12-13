@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Atelier — Living Room Design</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+:root{--ink:#252521;--muted:#77746d;--line:#e9e5de;--paper:#fffefa;--bg:#f4f2ed;--accent:#9c7958}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}
+header{height:62px;background:#fffefa;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:relative;z-index:5}
+.brand{font:24px 'Playfair Display',serif;letter-spacing:.2px}.brand small{font:10px 'DM Sans';letter-spacing:2.2px;color:#9b8168;margin-left:9px}
+.head-right{display:flex;align-items:center;gap:9px;color:#77746d;font-size:11px}.tag{border:1px solid var(--line);padding:7px 11px;border-radius:30px}
+.app{height:calc(100dvh - 62px);min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:0}
+.viewport{position:relative;min-width:0;overflow:hidden;background:#d8d4ce}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.overlay-top{position:absolute;top:19px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.room-title{pointer-events:auto;background:#fffefaeb;backdrop-filter:blur(12px);padding:12px 16px;border:1px solid #ffffffaa;border-radius:12px;box-shadow:0 5px 20px #30271c0b}
+.kicker{font-size:9px;letter-spacing:1.8px;color:#967b5d;font-weight:700}.room-title h1{font:25px 'Playfair Display',serif;margin:3px 0 0}.room-title p{font-size:10px;color:var(--muted);margin:3px 0 0}
+.view-tools{display:flex;gap:7px;pointer-events:auto}.glass-btn{height:38px;min-width:38px;border:1px solid #ffffffb0;background:#fffefaeb;backdrop-filter:blur(12px);border-radius:10px;color:#34312c;padding:0 11px;font-size:11px;box-shadow:0 5px 20px #30271c0b}
+.bottom-hint{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);background:#292722d9;color:#fff;padding:8px 13px;border-radius:30px;font-size:10px;white-space:nowrap;pointer-events:none}
+.sidebar{background:var(--paper);border-left:1px solid var(--line);overflow-y:auto;padding:19px 18px 24px}
+.side-head{display:flex;justify-content:space-between;align-items:center}.side-head h2{font:22px 'Playfair Display',serif;margin:0}.sub{font-size:10px;color:var(--muted);line-height:1.55;margin:5px 0 15px}
+.tabs{display:flex;border-bottom:1px solid var(--line);gap:18px;margin-bottom:15px}.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 9px;color:#89847b;font-size:11px}.tab.active{border-color:#9c7958;color:#302c27;font-weight:700}
+.panel{display:none}.panel.active{display:block}
+.section-label{font-size:9px;font-weight:700;letter-spacing:1.6px;color:#968575;text-transform:uppercase;margin:15px 0 9px}
+.category-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}
+.cat{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 10px;font-size:10px;white-space:nowrap;color:#615c54}.cat.active{background:#302d28;color:#fff;border-color:#302d28}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item{border:1px solid #e9e5de;background:white;border-radius:10px;padding:7px;text-align:left;transition:.15s;min-width:0}.item:hover{border-color:#b59a7d;transform:translateY(-1px)}.item .preview{height:87px;border-radius:6px;background:linear-gradient(145deg,#f6f3ee,#e9e3da);display:flex;align-items:center;justify-content:center;overflow:hidden}.preview canvas{width:100%;height:100%}.item b{display:block;font-size:10px;margin:7px 1px 2px;font-weight:600}.item small{font-size:9px;color:#89847b;margin-left:1px}
+.selected-card{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fbfaf7;margin-top:14px}.selected-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700}.selected-title span{color:#8d785e;font-size:9px;font-weight:500}.action-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.action{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px;font-size:10px;color:#4c4841}.action.primary{background:#302d28;color:white;border-color:#302d28}.action.red{color:#9a5148}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #d8d2c9;padding:0}.swatch.active{box-shadow:0 0 0 2px #8d7157}
+.style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.style{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;text-align:left}.style.active{border-color:#9c7958;background:#f8f3ed}.style b{display:block;font-size:10px}.style small{font-size:9px;color:var(--muted)}
+.footer-actions{display:flex;gap:7px;margin-top:18px}.footer-actions button{flex:1;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px;font-size:10px}.footer-actions .save{background:#302d28;color:white;border-color:#302d28}
+.toast{position:absolute;bottom:57px;left:50%;transform:translateX(-50%);background:#fffefa;color:#35312b;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:10px;box-shadow:0 5px 20px #30271c20;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:850px){.app{height:auto;min-height:calc(100dvh - 58px);grid-template-columns:1fr;grid-template-rows:minmax(390px,55dvh) auto}.viewport{min-height:390px}.sidebar{border-left:0;border-top:1px solid var(--line);overflow:visible;padding:16px}.overlay-top{top:12px;left:12px;right:12px}.room-title{padding:9px 12px}.room-title h1{font-size:21px}.room-title p{display:none}.view-tools{gap:5px}.glass-btn{height:34px;min-width:34px;padding:0 8px}.bottom-hint{bottom:10px}.head-right .tag:first-child{display:none}}
+@media(max-width:420px){header{height:56px;padding:0 13px}.brand{font-size:21px}.brand small{font-size:8px;margin-left:5px}.app{height:auto;min-height:calc(100dvh - 56px)}.viewport{min-height:370px}.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.item .preview{height:65px}.view-tools .glass-btn{font-size:9px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header><div class="brand">Atelier <small>ROOM DESIGN</small></div><div class="head-right"><span class="tag">PROJECT 01 / LIVING ROOM</span><span class="tag">DRAFT</span></div></header>
+<div class="app">
+<section class="viewport" id="viewport"><canvas id="view"></canvas>
+ <div class="overlay-top"><div class="room-title"><div class="kicker">DESIGN STUDIO · CHAPTER 01</div><h1>Living room</h1><p>Contemporary residence · 6.0 × 4.5 m</p></div><div class="view-tools"><button class="glass-btn" id="camera">Reset view</button><button class="glass-btn" id="gridBtn">Grid off</button></div></div>
+ <div class="bottom-hint">Drag to orbit · Scroll to zoom · Select and move furniture</div><div class="toast" id="toast"></div>
+</section>
+<aside class="sidebar">
+ <div class="side-head"><h2>Design your space</h2><span style="font-size:9px;color:#9a8064">LIVE 3D</span></div>
+ <p class="sub">Build a room that feels considered. Choose from a curated collection of furniture, finishes and details.</p>
+ <div class="tabs"><button class="tab active" data-tab="furnish">Furnish</button><button class="tab" data-tab="finishes">Finishes</button><button class="tab" data-tab="style">Styles</button></div>
+ <div class="panel active" id="furnish">
+  <div class="section-label">Furniture & objects</div><div class="category-row" id="categories"></div>
+  <div class="section-label" id="catalogLabel">Sofas · 4 pieces</div><div class="catalog" id="catalog"></div>
+  <div class="selected-card"><div class="selected-title">Selected object <span id="selectedName">Nothing selected</span></div><div class="action-row"><button class="action" id="rotate">Rotate 15°</button><button class="action" id="bigger">Scale +</button><button class="action" id="smaller">Scale −</button><button class="action red" id="delete">Remove</button></div></div>
+ </div>
+ <div class="panel" id="finishes">
+  <div class="section-label">Wall colour</div><div class="swatches" id="wallColors"></div>
+  <div class="section-label">Floor material</div><div class="swatches" id="floorColors"></div>
+  <div class="section-label">Selected furniture upholstery</div><div class="swatches" id="fabricColors"></div>
+  <div class="section-label">Room details</div><div class="action-row"><button class="action" id="windowToggle">Toggle window</button><button class="action" id="ceilingToggle">Toggle ceiling</button></div>
+ </div>
+ <div class="panel" id="style">
+  <div class="section-label">Curated directions</div><div class="style-grid" id="styles"></div>
+  <p class="sub" style="margin-top:12px">Styles apply a coordinated palette to the room. You can continue editing every object afterwards.</p>
+ </div>
+ <div class="footer-actions"><button id="clear">Clear room</button><button class="save" id="save">Save design</button></div>
+</aside></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const canvas=document.querySelector('#view'), viewport=document.querySelector('#viewport');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#d8d5cf');
+const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(9,7.2,10);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.2,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=5;controls.maxDistance=17;
+scene.add(new THREE.HemisphereLight(0xfff5e8,0x77716a,2.0));
+const sun=new THREE.DirectionalLight(0xffe8ca,3.0);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-9;sun.shadow.camera.right=9;sun.shadow.camera.top=9;sun.shadow.camera.bottom=-9;sun.shadow.bias=-.0002;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xd9e7ff,.8);fill.position.set(5,5,-5);scene.add(fill);
+const room=new THREE.Group();scene.add(room);const furniture=new THREE.Group();scene.add(furniture);
+const mat=(color,rough=.75,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+let wallMat=mat('#e8dfd2'),floorMat=mat('#a9815d',.83),wood=mat('#916b4c'),darkWood=mat('#513c2b'),brass=mat('#b08b55',.35,.65),cream=mat('#d8c9b6'),fabric=mat('#c7b49d'),green=mat('#536b50'),glass=new THREE.MeshPhysicalMaterial({color:'#b9d1d4',roughness:.15,metalness:.05,transparent:true,opacity:.5});
+const box=(parent,w,h,d,material,x,y,z,cast=true)=>{let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m};
+const cyl=(parent,rt,rb,h,material,x,y,z,seg=24)=>{let m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+const sphere=(parent,r,material,x,y,z,sx=1,sy=1,sz=1)=>{let m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m};
+function buildRoom(){room.clear();box(room,6,.16,4.5,floorMat,0,-.08,0,false);box(room,6,3.1,.14,wallMat,0,1.55,-2.32,false);box(room,.14,3.1,4.5,wallMat,-3,1.55,0,false);box(room,6,.12,.12,mat('#f5eee5'),0,.08,-2.22,false);box(room,.12,3.1,4.5,mat('#f1e9df'),2.98,1.55,0,false);
+ // window on back wall
+ const win=new THREE.Group();win.name='window';room.add(win);box(win,2.45,1.65,.045,glass,0,1.95,-2.22,false);box(win,2.58,.09,.08,mat('#fffaf1'),0,2.81,-2.18,false);box(win,2.58,.09,.08,mat('#fffaf1'),0,1.09,-2.18,false);box(win,.09,1.8,.08,mat('#fffaf1'),-1.29,1.95,-2.18,false);box(win,.09,1.8,.08,mat('#fffaf1'),1.29,1.95,-2.18,false);box(win,.055,1.7,.08,mat('#fffaf1'),0,1.95,-2.16,false);box(win,2.5,.055,.08,mat('#fffaf1'),0,1.95,-2.16,false);
+ // curtain panels
+ const curtain=mat('#d8cbbb');for(let x of [-1.48,1.48]){let c=box(win,.32,2.05,.1,curtain,x,1.95,-2.08,false);c.rotation.z=x<0?-.035:.035}
+ // baseboards
+ box(room,6,.13,.11,mat('#f4eee5'),0,.13,-2.22,false);box(room,.11,.13,4.5,mat('#f4eee5'),-2.92,.13,0,false);
+}
+buildRoom();
+const grid=new THREE.GridHelper(6,12,'#a99a88','#cfc5b8');grid.position.y=.012;grid.visible=false;scene.add(grid);
+function group(name,x=0,z=0){let g=new THREE.Group();g.name=name;g.position.set(x,0,z);furniture.add(g);return g}
+function legs(g,xs,zs,y=.22,h=.42,material=darkWood){for(let x of xs)for(let z of zs)cyl(g,.035,.045,h,material,x,y,z,12)}
+function sofa(name,variant='three',x=0,z=.55){let g=group(name,x,z),up=mat('#cbb9a3'),base=mat('#b9a58e'),pillow1=mat('#e6d9c7'),pillow2=mat('#8d927b');let width=variant==='loveseat'?1.65:variant==='sectional'?2.65:2.2;
+ box(g,width,.35,.82,base,0,.55,0);box(g,width,.62,.2,up,0,.96,-.31);box(g,width,.22,.8,base,0,.36,0);for(let s of [-1,1]){box(g,.2,.65,.82,base,s*(width/2-.1),.78,0);box(g,.19,.16,.8,up,s*(width/2-.1),1.12,0)}
+ let seats=variant==='loveseat'?2:variant==='sectional'?3:3;for(let i=0;i<seats;i++){let px=(i-(seats-1)/2)*(width/seats);let cushion=box(g,width/seats-.045,.16,.58,up,px,.78,.075);cushion.material=up;let pillow=box(g,.42,.43,.15,i%2?pillow2:pillow1,px,.99,-.19);pillow.rotation.z=(i%2?-.1:.08)}
+ legs(g,[-width/2+.22,width/2-.22],[-.27,.27],.2,.38);return g}
+function armchair(name,x,z,color='#c8b59d'){let g=group(name,x,z),u=mat(color),b=mat('#a98f73');box(g,.92,.24,.82,b,0,.48,0);box(g,.92,.65,.18,u,0,.91,-.31);box(g,.18,.48,.82,b,-.37,.72,0);box(g,.18,.48,.82,b,.37,.72,0);box(g,.76,.16,.59,u,0,.68,.06);legs(g,[-.32,.32],[-.28,.28],.18,.35);return g}
+function table(name,x,z,shape='rect'){let g=group(name,x,z);if(shape==='round'){cyl(g,.62,.62,.13,wood,0,.63,0,48);cyl(g,.12,.16,.54,darkWood,0,.34,0,24);cyl(g,.45,.45,.07,darkWood,0,.08,0,32)}else{box(g,1.25,.12,.72,wood,0,.68,0);box(g,1.12,.035,.61,mat('#b58e68'),0,.755,0);legs(g,[-.48,.48],[-.24,.24],.31,.58)}return g}
+function console(name,x,z){let g=group(name,x,z);box(g,1.85,.62,.42,wood,0,.43,0);box(g,1.9,.08,.46,mat('#b58b62'),0,.79,0);for(let i=-1;i<=1;i++){box(g,.52,.43,.025,mat('#a47c58'),i*.6,.43,.218);cyl(g,.025,.025,.035,brass,i*.6,.43,.25,12)}legs(g,[-.78,.78],[-.12,.12],.15,.24);return g}
+function rug(name,x,z){let g=group(name,x,z),r=new THREE.Mesh(new THREE.BoxGeometry(2.65,.035,1.85),mat('#b6a18a'));r.position.y=.025;r.receiveShadow=true;g.add(r);let border=new THREE.Mesh(new THREE.BoxGeometry(2.48,.012,1.68),mat('#e5d9c8'));border.position.y=.047;g.add(border);return g}
+function plant(name,x,z,kind='tall'){let g=group(name,x,z);cyl(g,.34,.42,.48,mat('#b77e5c'),0,.25,0,32);cyl(g,.34,.34,.06,mat('#8b634b'),0,.5,0,32);cyl(g,.06,.08,.85,darkWood,0,.9,0,12);for(let i=0;i<7;i++){let a=i*Math.PI*2/7,leaf=sphere(g,.38,green,Math.cos(a)*.27,1.15+Math.sin(i*2)*.13,Math.sin(a)*.27,.42,1.25,.25);leaf.rotation.z=Math.cos(a)*-.55;leaf.rotation.x=Math.sin(a)*.55}return g}
+function lamp(name,x,z,kind='floor'){let g=group(name,x,z);cyl(g,.25,.3,.08,brass,0,.05,0);cyl(g,.035,.045,1.35,darkWood,0,.75,0,16);let shade=cyl(g,.34,.48,.42,mat('#e7d9c3'),0,1.52,0,32);shade.material.side=THREE.DoubleSide;sphere(g,.08,mat('#fff0c9',.25),0,1.3,0);return g}
+function art(name,x,z){let g=group(name,x,z);box(g,1.05,1.25,.07,darkWood,0,1.9,0,false);box(g,.91,1.1,.025,mat('#e8ddca'),0,1.9,.05,false);let m=sphere(g,.26,mat('#c79b69'),-.12,2.05,.08,1,.8,.12);let arc=new THREE.Mesh(new THREE.TorusGeometry(.27,.04,8,32,Math.PI),mat('#73806a'));arc.position.set(.12,1.85,.09);g.add(arc);return g}
+function bookshelf(name,x,z){let g=group(name,x,z);box(g,1.1,2.15,.34,wood,0,1.08,0);for(let y of [.45,.95,1.45,1.95])box(g,1.02,.055,.38,darkWood,0,y,.015);for(let row=0;row<4;row++){let count=4;for(let i=0;i<count;i++){let h=.25+((i+row)%3)*.07;let b=box(g,.13,h,.22,[mat('#9b6f59'),mat('#d0b991'),mat('#65766a'),mat('#b5a08b')][(i+row)%4],-.38+i*.25,.55+row*.5+h/2,.01);b.rotation.z=(i%2?-.04:.03)}}return g}
+function ottoman(name,x,z){let g=group(name,x,z),u=mat('#b4a18d');cyl(g,.52,.52,.48,u,0,.35,0,40);cyl(g,.52,.52,.09,mat('#d4c4af'),0,.62,0,40);legs(g,[-.32,.32],[-.32,.32],.12,.18);return g}
+function tv(name,x,z){let g=group(name,x,z);box(g,1.28,.78,.07,mat('#151719',.25,.2),0,1.4,0,false);box(g,1.18,.67,.012,mat('#28343a',.2,.1),0,1.4,.045,false);box(g,.12,.25,.12,darkWood,0,.94,0);return g}
+const definitions=[
+ ['Sofas',[['Three-seat sofa','sofa'],['Compact loveseat','love'],['L-shaped sectional','section'],['Deep lounge sofa','deep']]],
+ ['Chairs',[['Bouclé armchair','chair'],['Wood-frame accent chair','woodchair'],['Lounge chair','lounge']]],
+ ['Tables',[['Rectangular coffee table','coffee'],['Round coffee table','round'],['Side table','side'],['Nesting tables','nest']]],
+ ['Storage',[['Walnut media console','console'],['Open bookshelf','shelf'],['Television','tv']]],
+ ['Rugs',[['Large neutral rug','rug'],['Layered area rug','rug2']]],
+ ['Lighting',[['Brass floor lamp','lamp'],['Sculptural reading lamp','lamp2']]],
+ ['Decor',[['Framed abstract art','art'],['Ceramic vase','vase'],['Ottoman','ottoman']]],
+ ['Plants',[['Indoor fiddle-leaf','plant'],['Potted greenery','plant2']]]
+];
+function addItem(type,label){let g;switch(type){case'sofa':g=sofa(label,'three');break;case'love':g=sofa(label,'loveseat');break;case'section':g=sofa(label,'sectional');break;case'deep':g=sofa(label,'three');g.scale.set(1.12,1,1.12);break;case'chair':g=armchair(label,0,0);break;case'woodchair':g=armchair(label,0,0,'#a9a18b');break;case'lounge':g=armchair(label,0,0,'#8f9a88');g.rotation.y=.15;break;case'coffee':g=table(label,0,0);break;case'round':g=table(label,0,0,'round');break;case'side':g=table(label,0,0,'round');g.scale.set(.62,.75,.62);break;case'nest':g=table(label,0,0,'round');g.scale.set(.72,.7,.72);let t=table('Nested table',.62,.2,'round');t.scale.set(.62,.7,.62);g.add(t);break;case'console':g=console(label,0,0);break;case'shelf':g=bookshelf(label,0,0);break;case'tv':g=tv(label,0,0);break;case'rug':case'rug2':g=rug(label,0,0);if(type==='rug2')g.scale.set(.82,.8,.82);break;case'lamp':case'lamp2':g=lamp(label,0,0);if(type==='lamp2')g.scale.set(.82,.9,.82);break;case'art':g=art(label,0,0);break;case'plant':case'plant2':g=plant(label,0,0);if(type==='plant2')g.scale.set(.78,.8,.78);break;case'ottoman':g=ottoman(label,0,0);break;case'vase':g=group(label);cyl(g,.13,.2,.34,mat('#b7a18b'),0,.17,0,32);cyl(g,.08,.13,.13,mat('#b7a18b'),0,.4,0,32);break}
+ g.userData.type=type;g.userData.label=label;g.position.x=(Math.random()-.5)*1.5;g.position.z=(Math.random()-.5)*1.2;select(g);toast(label+' added');return g}
+let selected=null;function select(g){if(selected)selected.traverse(o=>{if(o.material&&o.material.emissive)o.material.emissive.set('#000000')});selected=g;if(g){document.getElementById('selectedName').textContent=g.userData.label||g.name}else document.getElementById('selectedName').textContent='Nothing selected'}
+let activeCategory='Sofas';function renderCats(){let c=document.getElementById('categories');c.innerHTML='';definitions.forEach(([name])=>{let b=document.createElement('button');b.className='cat '+(name===activeCategory?'act
